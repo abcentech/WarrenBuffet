@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 const finder = document.querySelector('#archive-finder');
 const query = finder.querySelector('input');
@@ -57,3 +58,5 @@ document.addEventListener('keydown', e => {
     e.preventDefault(); if (!finder.open) finder.showModal(); query.focus();
   }
 });
+
+})();
