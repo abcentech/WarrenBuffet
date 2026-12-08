@@ -15,10 +15,10 @@ for(const f of fs.readdirSync(root,{withFileTypes:true}).filter(e=>e.isFile()))a
 console.log('31 meeting years, 1,740 questions, 60 letter years, no private references.');
 
 const books = read('books.html');
-const titles = [...books.matchAll(/<article class="book"><h2>(.*?)<\/h2>/g)].map(match => match[1]);
+const titles = [...books.matchAll(/<article id="book-[^"]+" class="book"><h2>(.*?)<\/h2>/g)].map(match => match[1]);
 assert(titles.length >= 42);
 assert.equal(new Set(titles).size, titles.length);
-for (const card of books.matchAll(/<article class="book">([\s\S]*?)<\/article>/g)) {
+for (const card of books.matchAll(/<article id="book-[^"]+" class="book">([\s\S]*?)<\/article>/g)) {
   assert.match(card[1], /Warren Buffett|Charlie Munger/);
   assert.match(card[1], /https:\/\/(?:www\.youtube\.com\/watch\?v=[\w-]{11}&amp;t=\d+s|www\.berkshirehathaway\.com\/letters\/)/);
 }
